@@ -1,0 +1,204 @@
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f1ea;
+    color: #2b2b2b;
+}
+
+
+
+
+
+.header {
+    background: #1f3b4d;
+    color: white;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    height: 60px;
+}
+.header .logo {
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 40px;
+}
+.header a {
+    color: #d6e2ea;
+    text-decoration: none;
+    margin-right: 20px;
+    padding: 6px 0;
+}
+.header a:hover { color: white; border-bottom: 2px solid #e9b44c; }
+.header .divider { color: #5d7a8c; margin-right: 20px; }
+.header .admin-label {
+    font-size: 12px;
+    background: #e9b44c;
+    color: #1f3b4d;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+
+
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+h2 { margin-top: 0; color: #1f3b4d; }
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+.alert-error { background: #f8d7da; color: #842029; }
+.alert-success { background: #d1e7dd; color: #0f5132; }
+
+
+
+
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #1f3b4d;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+.btn:hover { background: #2c5470; }
+.btn-gold { background: #e9b44c; color: #1f3b4d; }
+.btn-gold:hover { background: #f0c46a; }
+.btn-small { padding: 4px 10px; font-size: 13px; }
+.btn-danger { background: #c0392b; }
+.btn-danger:hover { background: #d9534f; }
+.btn-grey { background: #8a8a8a; }
+
+
+
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+th {
+    background: #1f3b4d;
+    color: white;
+    text-align: left;
+    padding: 10px;
+    font-weight: normal;
+}
+td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+tr:hover td { background: #faf8f3; }
+
+
+
+
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    background: #e3ebf0;
+    color: #1f3b4d;
+    margin: 1px;
+}
+.badge-green { background: #d1e7dd; color: #0f5132; }
+.badge-red { background: #f8d7da; color: #842029; }
+
+
+
+
+
+
+.search { margin-bottom: 25px; }
+.search input {
+    padding: 9px 12px;
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    border-top: 4px solid #e9b44c;
+    display: flex;
+    flex-direction: column;
+}
+.card h3 { margin: 0 0 5px 0; font-size: 17px; color: #1f3b4d; }
+.card .author { color: #666; margin-bottom: 10px; }
+.card .info { font-size: 13px; color: #777; margin: 8px 0; }
+.card form { margin-top: auto; }
+.card select { padding: 5px; border-radius: 4px; border: 1px solid #ccc; width: 100%; margin-bottom: 8px; }
+
+
+
+
+.form-box {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    max-width: 550px;
+}
+.form-box label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+.form-box input[type=text], .form-box input[type=number], .form-box select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.form-box .checkboxes label {
+    display: inline-block;
+    font-weight: normal;
+    margin-right: 15px;
+}
+.form-buttons { margin-top: 22px; }
+.field-error { color: #c0392b; font-size: 13px; margin-top: 3px; }
+
+.empty { color: #888; padding: 20px 0; }
+.top-row h2 { margin: 0; }

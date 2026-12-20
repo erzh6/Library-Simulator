@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Шапка сайта, подключается на каждой странице через th:replace -->
+<div class="header" th:fragment="header">
+    <span class="logo">&#128218; BookProject</span>
+    <a th:href="@{/}">Catalog</a>
+    <a th:href="@{/my}">My books</a>
+    <span class="divider">|</span>
+    <span class="admin-label">ADMIN</span>
+    <a th:href="@{/admin/books}">Books</a>
+    <a th:href="@{/admin/authors}">Authors</a>
+    <a th:href="@{/admin/genres}">Genres</a>
+    <a th:href="@{/admin/loans}">Loans</a>
+</div>
+
+<!-- Сообщения об успехе / ошибке -->
+<div th:fragment="alerts">
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+</div>
+
+</body>
+</html>

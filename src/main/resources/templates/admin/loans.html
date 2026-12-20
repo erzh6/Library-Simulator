@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Loans</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<div class="container">
+    <h2>All loans</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Book</th>
+            <th>Reader</th>
+            <th>Taken</th>
+            <th>Returned</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="loan : ${loans}">
+            <td th:text="${loan.id}">1</td>
+            <td th:text="${loan.bookTitle}">Book</td>
+            <td th:text="${loan.readerName}">Reader</td>
+            <td th:text="${loan.loanDate}">2026-01-01</td>
+            <td th:text="${loan.returnDate != null} ? ${loan.returnDate} : '-'">-</td>
+            <td>
+                <span th:if="${loan.active}" class="badge badge-red">On hands</span>
+                <span th:unless="${loan.active}" class="badge badge-green">Returned</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="empty" th:if="${loans.isEmpty()}">No loans yet</p>
+</div>
+</body>
+</html>

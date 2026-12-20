@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalog</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<div class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <h2>Book catalog</h2>
+
+    <form class="search" th:action="@{/}" method="get">
+        <input type="text" name="q" th:value="${q}" placeholder="Search by title...">
+        <button type="submit" class="btn">Search</button>
+        <a th:href="@{/}" class="btn btn-grey">Reset</a>
+    </form>
+
+    <div class="cards">
+        <div class="card" th:each="book : ${books}">
+            <h3 th:text="${book.title}">Title</h3>
+            <div class="author" th:text="${book.authorName}">Author</div>
+            <div>
+                <span class="badge" th:each="genre : ${book.genres}" th:text="${genre}">Genre</span>
+            </div>
+            <div class="info">
+                Year: <span th:text="${book.publishYear}">2000</span><br>
+                Available: <b th:text="${book.availableCopies} + ' of ' + ${book.totalCopies}">1 of 2</b>
+            </div>
+
+            <form th:if="${book.availableCopies > 0}" th:action="@{/borrow}" method="post">
+                <input type="hidden" name="bookId" th:value="${book.id}">
+                <select name="readerId">
+                    <option th:each="reader : ${readers}" th:value="${reader.id}" th:text="${reader.fullName}"></option>
+                </select>
+                <button type="submit" class="btn btn-gold">Take book</button>
+            </form>
+            <span th:unless="${book.availableCopies > 0}" class="badge badge-red">No copies left</span>
+        </div>
+    </div>
+
+    <p class="empty" th:if="${books.isEmpty()}">Nothing found</p>
+</div>
+</body>
+</html>

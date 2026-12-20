@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My books</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<div class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <h2>My books</h2>
+
+    <form class="search" th:action="@{/my}" method="get">
+        <select name="readerId" class="btn" style="background:white; color:#333; border:1px solid #ccc">
+            <option th:each="r : ${readers}" th:value="${r.id}" th:text="${r.fullName}"
+                    th:selected="${reader != null and r.id == reader.id}"></option>
+        </select>
+        <button type="submit" class="btn">Show</button>
+    </form>
+
+    <div th:if="${reader != null}">
+        <p>Reader: <b th:text="${reader.fullName}"></b> (<span th:text="${reader.email}"></span>)</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Book</th>
+                <th>Taken</th>
+                <th>Returned</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="loan : ${loans}">
+                <td th:text="${loan.bookTitle}"></td>
+                <td th:text="${loan.loanDate}"></td>
+                <td th:text="${loan.returnDate != null} ? ${loan.returnDate} : '-'"></td>
+                <td>
+                    <span th:if="${loan.active}" class="badge badge-red">On hands</span>
+                    <span th:unless="${loan.active}" class="badge badge-green">Returned</span>
+                </td>
+                <td>
+                    <form th:if="${loan.active}" th:action="@{/return/{id}(id=${loan.id})}" method="post">
+                        <input type="hidden" name="readerId" th:value="${reader.id}">
+                        <button type="submit" class="btn btn-small">Return</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="empty" th:if="${loans.isEmpty()}">This reader has no books yet</p>
+    </div>
+
+    <p class="empty" th:if="${reader == null}">Choose a reader and press "Show"</p>
+</div>
+</body>
+</html>
